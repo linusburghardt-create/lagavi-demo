@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lagavi – Konzept-Demo</title>
+<style>
+  :root {
+    --bg: #0f0f13;
+    --card: #1a1a22;
+    --accent: #c084fc;
+    --accent2: #a78bfa;
+    --text: #f1f1f5;
+    --muted: #a0a0b0;
+    --success: #4ade80;
+    --danger: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px;
+  }
+  .container { max-width: 980px; margin: 0 auto; }
+  header {
+    text-align: center;
+    padding: 40px 20px 30px;
+  }
+  h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .subtitle { color: var(--muted); font-size: 1.15rem; }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px;
+    margin: 20px 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+  h2 { margin-bottom: 16px; color: var(--accent); }
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 700px) {
+    .demo-grid { grid-template-columns: 1fr; }
+  }
+  label { display: block; margin-bottom: 6px; font-weight: 600; }
+  textarea {
+    width: 100%;
+    min-height: 110px;
+    background: #121218;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 12px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+  }
+  textarea:focus { outline: 2px solid var(--accent); }
+  button {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: transform 0.1s;
+  }
+  button:hover { transform: translateY(-2px); }
+  .result {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: none;
+  }
+  .result.match { background: #14532d; color: var(--success); display: block; }
+  .result.nomatch { background: #450a0a; color: var(--danger); display: block; }
+  .note { color: var(--muted); font-size: 0.9rem; margin-top: 12px; text-align: center; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+  }
+  th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+  }
+  th { color: var(--accent); }
+  a { color: var(--accent2); }
+  footer { text-align: center; color: var(--muted); margin: 40px 0 20px; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Lagavi</h1>
+    <p class="subtitle">Konzept-Präsentation · Reine Matching-Plattform · Private Hashtags</p>
+  </header>
+
+  <div class="card">
+    <h2>Interaktive Demo – Hashtag-Abgleich (Konzept)</h2>
+    <p>Beide Seiten geben freiwillig eigene Hashtags ein. Lagavi vergleicht intern. Niemand sieht die Tags der anderen Seite. Dies ist eine Konzept-Demo, keine fertige App.</p>
+    <div class="demo-grid">
+      <div>
+        <label>Profil A (Geber)</label>
+        <textarea id="tagsA" placeholder="#Musik #Garten #AfD"></textarea>
+      </div>
+      <div>
+        <label>Profil B (Empfänger)</label>
+        <textarea id="tagsB" placeholder="#Musik #Reisen"></textarea>
+      </div>
+    </div>
+    <button onclick="compare()">Vergleichen</button>
+    <div id="result" class="result"></div>
+    <p class="note">Nur Demo. Nichts wird gespeichert oder übertragen. Fiktive Profile. Keine fertige App.</p>
+  </div>
+
+  <div class="card">
+    <h2>DSGVO-Hinweis (sensible Hashtags)</h2>
+    <p>Politische Meinungen und sexuelle Orientierung können besondere Kategorien nach Art. 9 DSGVO sein. Verarbeitung grundsätzlich verboten, außer z. B. mit ausdrücklicher, freiwilliger und leicht widerrufbarer Einwilligung.</p>
+    <p>Matching mit allgemeinen Stichwörtern muss auch ohne sensible Angaben funktionieren. Vor einem echten Pilot sind Rechtsgrundlage, Löschwege und mögliche DPIA zu prüfen.</p>
+    <p>In dieser Demo nur fiktive Beispiele (z. B. #AfD).</p>
+  </div>
+
+  <div class="card">
+    <h2>Zahlenmodell (Stand Studie)</h2>
+    <p>Modellannahmen aus der Lagavi-Studie. Keine Prognosen.</p>
+    <table>
+      <thead>
+        <tr><th>Variante</th><th>Break-even (Neukunden/Jahr)</th><th>Beispiel bei 1.000 Neukunden</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ohne Ausweisprüfung (99 €)</td><td>~171</td><td>Überschuss ca. 42.000 €</td></tr>
+        <tr><td>Mit Ausweisprüfung (optional)</td><td>~174</td><td>ähnlich / leicht abweichend</td></tr>
+      </tbody>
+    </table>
+    <p>Jahresbudget bei Eigenleistung: 9.600 €. Preise testweise 49 / 99 / 149 €. Empfänger kostenlos. Keine Provision auf Schenkungen.</p>
+  </div>
+
+  <div class="card">
+    <h2>Wettbewerb</h2>
+    <table>
+      <thead>
+        <tr><th>Plattform</th><th>Mitglieder ca.</th><th>Modell</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="https://www.freecycle.org/" target="_blank">Freecycle</a></td><td>~12,4 Mio.</td><td>Kostenlos, öffentlich, lokal</td></tr>
+        <tr><td><a href="https://buynothingproject.org/" target="_blank">Buy Nothing</a></td><td>14 Mio.+</td><td>Kostenlos, Gift Economy, hyperlokal</td></tr>
+        <tr><td>Trash Nothing / Freegle / Olio</td><td>–</td><td>Kostenlos, post-basiert</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Lagavi-Differenziator:</strong> Private frei formulierte Hashtags + rein interner Abgleich. Kein öffentlicher Feed. Gebühr für Geber-Zugang.</p>
+  </div>
+
+  <footer>
+    Konzept-Demo für Jassi · Stand 1. Dezember 2026 · Tabellen werden bei Bedarf aktualisiert · Keine fertige App
+  </footer>
+</div>
+
+<script>
+function normalize(str) {
+  return str.toLowerCase()
+    .replace(/#/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .filter(Boolean);
+}
+
+function compare() {
+  const a = normalize(document.getElementById('tagsA').value);
+  const b = normalize(document.getElementById('tagsB').value);
+  const setB = new Set(b);
+  const match = a.some(tag => setB.has(tag));
+  const el = document.getElementById('result');
+  el.className = 'result ' + (match ? 'match' : 'nomatch');
+  el.textContent = match ? 'Vorschlag möglich' : 'Kein Vorschlag';
+  el.style.display = 'block';
+}
+</script>
+</body>
+</html>
